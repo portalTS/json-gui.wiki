@@ -14,11 +14,13 @@ In the following, the input, the process and the output of this module are descr
 In the following, a list of each component of this module is given. 
 Following the links, a description of the basic usage and the input for each component is given in details. 
 
+At the time of writing, the module defines the following usable components:
+
 - json-gui
-- generic input field
-- integer
+- integer -> integer 
 - ...
 
+the generic input?
 
 per each component:
 - input/output object
