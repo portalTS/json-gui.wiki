@@ -1,6 +1,7 @@
-
+## Intro
 ## Components
 - json-gui
+- generic input field
 - integer
 - ...
 
