@@ -84,12 +84,9 @@ In the following, the specialized input is described for each component type.
 The ```datetime``` component ```parameter``` attribute has two more properties:
 ```
  parameter: {
-        value:{type: "parameterType"},
-        displayName: {type:"string"},
-        dbName: {type:"string"},
-        isValid: {type: "string"},
-        *hasDate*: {type: "boolean"},
-        *hasTime*: {type: "boolean"}
+        ...
+        hasDate: {type: "boolean"},
+        hasTime: {type: "boolean"}
  }
 ```
 The ```hasDate``` and ```hasTime``` boolean properties are used to discriminate from three input types: date, time and datetime.
@@ -101,14 +98,11 @@ The ```domains``` component is useful to draw and refer to rectangles domains on
 Its ```parameter``` attribute has four more properties:
 ```
  parameter: {
-        value:{type: "parameterType"},
-        displayName: {type:"string"},
-        dbName: {type:"string"},
-        isValid: {type: "string"},
-        *center*: {type: "LatLong"},
-        *mapZoom*: {type: "integer"},
-        *onlyNested*: {type: "boolean"},
-        *maxDomains*: {type: "integer"}
+        ...
+        center: {type: "LatLong"},
+        mapZoom: {type: "integer"},
+        onlyNested: {type: "boolean"},
+        maxDomains: {type: "integer"}
  }
 ```
 where the ```LatLong``` type is defined as follows:
