@@ -30,9 +30,9 @@ Each component expects 2 attributes to be defined:
 The following listing describes the basic structure for these two objects:
 ```
  parameter: {
-        value:{type: "parameterType"}
-        displayName: {type:"string"}
-        dbName: {type:"string"}
+        value:{type: "parameterType"},
+        displayName: {type:"string"},
+        dbName: {type:"string"},
         isValid: {type: "string"}
  }
  dependencies: [ {type:"string"}, ... ]
@@ -51,9 +51,9 @@ Controller:
 
 ```
 $scope.par = {
-               value:14
-               displayName: "Age"
-               dbName: "my_age"
+               value:14,
+               displayName: "Age",
+               dbName: "my_age",
                isValid: "if(parameter.value>=dependencies['my_father_age'].value) {
                              isValid.valid = false;
                              isValid.message = parameter.displayName + 'must be lower than'
@@ -76,7 +76,64 @@ In the example above, the ```my_age``` parameter is invalid if its value is grea
 
 #### Advanced
 
-Moreover some component types expect their ```parameter``` input to have some more properties 
+Moreover some component types expect their ```parameter``` input to be specialized, depending on the component type.
+In the following, the specialized input is described for each component type.
+
+##### ```datetime``` component
+
+The ```datetime``` component ```parameter``` attribute has two more properties:
+```
+ parameter: {
+        value:{type: "parameterType"},
+        displayName: {type:"string"},
+        dbName: {type:"string"},
+        isValid: {type: "string"},
+        *hasDate*: {type: "boolean"},
+        *hasTime*: {type: "boolean"}
+ }
+```
+The ```hasDate``` and ```hasTime``` boolean properties are used to discriminate from three input types: date, time and datetime.
+
+Moreover the ```value``` property is expected to be the Javascript Date object.
+
+##### ```domains``` component
+The ```domains``` component is useful to draw and refer to rectangles domains on a map.
+Its ```parameter``` attribute has four more properties:
+```
+ parameter: {
+        value:{type: "parameterType"},
+        displayName: {type:"string"},
+        dbName: {type:"string"},
+        isValid: {type: "string"},
+        *center*: {type: "LatLong"},
+        *mapZoom*: {type: "integer"},
+        *onlyNested*: {type: "boolean"},
+        *maxDomains*: {type: "integer"}
+ }
+```
+where the ```LatLong``` type is defined as follows:
+```
+LatLong: {
+            lat: {type:"float"},
+            long: {type:"float"}
+}
+```
+The ```center``` property defines the Geographical point to which the map is centered in initialization;
+the ```mapZoom``` property defines the initial zoom for the map;
+the ```onlyNested``` boolean property indicates if the user is forced to draw only nested domains or not;
+while the ```maxDomains``` value indicates the maximum number of domains the user can draw.
+
+Moreover, the ```value``` property is expected to be structured as follows:
+
+```
+value: {
+         PAR_DB_NAME0:{type: "LatLong"},
+         PAR_DB_NAME0:{type: "LatLong"},
+         ...
+}
+```
+where PAR_DB_NAME must match the parameter ```db_name``` property.
+
 
 At the time of writing, the module defines the following usable components:
 
