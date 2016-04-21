@@ -56,7 +56,8 @@ scope.par = {
                dbName: "my_age"
                isValid: "if(parameter.value>=dependencies['my_father_age'].value) {
                              isValid.valid = false;
-                             isValid.message = parameter.displayName + 'must be lower than '+ dependencies['my_father_age'].value; 
+                             isValid.message = parameter.displayName + 'must be lower than'
+                                               + dependencies['my_father_age'].value; 
                          }"
 ```
 
