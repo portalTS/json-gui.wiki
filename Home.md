@@ -50,7 +50,7 @@ Template:
 Controller:
 
 ```
-scope.par = {
+$scope.par = {
                value:14
                displayName: "Age"
                dbName: "my_age"
@@ -59,9 +59,20 @@ scope.par = {
                              isValid.message = parameter.displayName + 'must be lower than'
                                                + dependencies['my_father_age'].value; 
                          }"
+           };
+$scope.dep = ["my_father_age"]
 ```
+Two things have to be notice in the shown example: the first is that the property used for addressing the dependencies is always ```db_name```; the second is that the ```isValid``` property contains a function body in which is defined an ```isValid``` object, with the following structure
 
+```
+isValid: {
+            valid: {type: "boolean"},
+            message: {type: "string"}
+}
+```
+This object always contains the status of the parameter: in particular the ```valid``` property is the boolean that indicates the current validity of the parameter, while ```message``` contains an error message to be shown.
 
+In the example above, the ```my_age``` parameter is invalid if its value is greater than the value of ```my_father_age``` and a proper message is shown to the user. 
 At the time of writing, the module defines the following usable components:
 
 - integer -> integer 
