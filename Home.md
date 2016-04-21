@@ -23,7 +23,7 @@ In the following, a list of each component of this module is given.
 ## Components
 
 As an alternative, the developer can define single standalone input components, adding personalized validation and constraints.
-Each component tab expects 2 attributes to be defined:
+Each component expects 2 attributes to be defined:
 - ```parameter```: an object containing the parameter description
 - ```dependencies```: an array containing the names of the parameters against which the current one is validated.
 
@@ -73,6 +73,11 @@ isValid: {
 This object always contains the status of the parameter: in particular the ```valid``` property is the boolean that indicates the current validity of the parameter, while ```message``` contains an error message to be shown.
 
 In the example above, the ```my_age``` parameter is invalid if its value is greater than the value of ```my_father_age``` and a proper message is shown to the user. 
+
+#### Advanced
+
+Moreover some component types expect their ```parameter``` input to have some more properties 
+
 At the time of writing, the module defines the following usable components:
 
 - integer -> integer 
