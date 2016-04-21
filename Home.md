@@ -33,7 +33,6 @@ The following listing describes the basic structure for these two objects:
         value:{type: "parameterType"}
         displayName: {type:"string"}
         dbName: {type:"string"}
-        computedResult: {type:"string"}
         isValid: {type: "string"}
  }
  dependencies: [ {type:"string"}, ... ]
@@ -42,20 +41,23 @@ The following listing describes the basic structure for these two objects:
 As for the ```parameter``` object, the ```displayName``` property is the named used in the interface, while ```dbName``` is the name used to address the parameter and must be unique. The ```value``` property always contains the current value of the parameter and its type depends on the parameter type.
 The ```isValid``` and ```computedResult``` properties are two strings containing a function definition: the former is used to validate the parameter value against the values of the dependencies defined in the ```dependencies``` array; the latter is useful if a final computation of the inserted value is needed.
 
-In the following listings, an example is provided: 
+In the example shown in the following listings, it is assumed the existence of a parameter named ```my_father_age```
 
 Template: 
 ```
   <integer parameter="par" dependencies="dep"></integer>
 ```
 Controller:
+
 ```
 scope.par = {
                value:14
                displayName: "Age"
-               dbName: "person_age"
-               computedResult: 
-               isValid: {type: "string"}}
+               dbName: "my_age"
+               isValid: "if(parameter.value>=dependencies['my_father_age'].value) {
+                             isValid.valid = false;
+                             isValid.message = parameter.displayName + 'must be lower than '+ dependencies['my_father_age'].value; 
+                         }"
 ```
 
 
