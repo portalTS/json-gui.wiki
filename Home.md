@@ -15,7 +15,7 @@ As described in the README file, the developer has two options:
 - developing a complete form-based interface.
 - developing standalone input components.
 
-A basic usage for building a complete form-based interface is given here.
+A basic usage for building a complete form-based interface is given [here](https://github.com/portalTS/json-gui/wiki/Complete-form-based-interface).
 
 In the following, a list of each component of this module is given. 
 
