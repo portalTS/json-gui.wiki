@@ -62,7 +62,7 @@ $scope.par = {
            };
 $scope.dep = ["my_father_age"]
 ```
-Two things have to be notice in the shown example: the first is that the property used for addressing the dependencies is always ```db_name```; the second is that the ```isValid``` property contains a function body in which is defined an ```isValid``` object, with the following structure
+Two things have to be notice in the shown example: the first is that the property used for addressing the dependencies is always ```db_name```; the second is that the ```isValid``` property contains a function body in which an ```isValid``` object is defined with the following structure
 
 ```
 isValid: {
