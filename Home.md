@@ -10,16 +10,70 @@ In particular, in a scenario where the scientist request for a modification or a
 This file will contain a list of parameters, each one with various properties that will define their behavior.
 In the following, the input, the process and the output of this module are described in details. 
 
-## Components
+As described in the README file, the developer has two options: 
+
+- developing a complete form-based interface.
+- developing standalone input components.
+
+A basic usage for building a complete form-based interface is given here.
+
 In the following, a list of each component of this module is given. 
-Following the links, a description of the basic usage and the input for each component is given in details. 
+
+
+## Components
+
+As an alternative, the developer can define single standalone input components, adding personalized validation and constraints.
+Each component tab expects 2 attributes to be defined:
+- ```parameter```: an object containing the parameter description
+- ```dependencies```: an array containing the names of the parameters against which the current one is validated.
+
+The following listing describes the basic structure for these two objects:
+```
+ parameter: {
+        value:{type: "parameterType"}
+        displayName: {type:"string"}
+        dbName: {type:"string"}
+        computedResult: {type:"string"}
+        isValid: {type: "string"}
+ }
+ dependencies: [ {type:"string"}, ... ]
+```
+
+As for the ```parameter``` object, the ```displayName``` property is the named used in the interface, while ```dbName``` is the name used to address the parameter and must be unique. The ```value``` property always contains the current value of the parameter and its type depends on the parameter type.
+The ```isValid``` and ```computedResult``` properties are two strings containing a function definition: the former is used to validate the parameter value against the values of the dependencies defined in the ```dependencies``` array; the latter is useful if a final computation of the inserted value is needed.
+
+In the following listings, an example is provided: 
+
+Template: 
+```
+  <integer parameter="par" dependencies="dep"></integer>
+```
+Controller:
+```
+scope.par = {
+               value:14
+               displayName: "Age"
+               dbName: "person_age"
+               computedResult: 
+               isValid: {type: "string"}}
+```
+
 
 At the time of writing, the module defines the following usable components:
 
-- json-gui
 - integer -> integer 
-- ...
+- float
+...
 
+Each input type has already defined its own validation:
+this means that, for example, if a user tries to write a non-integer input, the interface will raise an error.
+Besides this basic validation, also more advanced checks are provided: these will be described in details in each component section.
+
+
+
+
+
+components like ```fileupload``` have 
 the generic input?
 
 per each component:
