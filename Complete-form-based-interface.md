@@ -76,3 +76,4 @@ This function will return an array structured as follows:
   }
 ]
 ```
+where ```name``` contains the ```dbName``` of the parameter, and the type of the ```value``` property mirrors the parameterType value.
