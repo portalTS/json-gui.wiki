@@ -1,8 +1,8 @@
 ## Introduction 
 
-JSon-Gui is a front-end module that dynamically generates a full-featured form-based web interface, including validation and constraints. 
+Json-Gui is a front-end module that dynamically generates a full-featured form-based web interface, including validation and constraints. 
 Starting from a formal JSON configuration describing a list of inputs (that can be a select, a text or integer input or other types), this module is able to build a form frame interface, with standard type - but also personalized - validation, also giving the possibility to define any constraint between inputs. 
-JSon-Gui is implemented as a front-end library, developed as a set of reusable AngularJS directive, ech of which implements an input type adding internal validation.
+Json-Gui is implemented as a front-end library, developed as a set of reusable AngularJS directive, each of which implements an input type adding internal validation.
 
 This module simplifies and automatizes the design and the implementation of a standard web interface, reducing the development time.
 In particular, in a scenario where the scientist request for a modification or an update on the user interface, the ability to modify the interface simply changing a configuration object allows a faster development cycle, especially when the scientist can not provide a complete and punctual specification document.
@@ -74,6 +74,19 @@ This object always contains the status of the parameter: in particular the ```va
 
 In the example above, the ```my_age``` parameter is invalid if its value is greater than the value of ```my_father_age``` and a proper message is shown to the user. 
 
+At the time of writing, 7 basic components are developed
+- integer 
+- float
+- datetime
+- text-parameter
+- select-parameter
+- domains
+- fileupload
+
+Each input type has already defined its own validation:
+this means that, for example, if a user tries to write a non-integer input, the interface will raise an error.
+Besides this basic type validation, also more specialized checks are provided for specific components: these will be described in details in each component section.
+
 #### Advanced
 
 Moreover some component types expect their ```parameter``` input to be specialized, depending on the component type.
@@ -94,6 +107,7 @@ The ```hasDate``` and ```hasTime``` boolean properties are used to discriminate 
 Moreover the ```value``` property is expected to be the Javascript Date object.
 
 ##### ```domains``` component
+
 The ```domains``` component is useful to draw and refer to rectangles domains on a map.
 Its ```parameter``` attribute has four more properties:
 ```
@@ -122,30 +136,36 @@ Moreover, the ```value``` property is expected to be structured as follows:
 ```
 value: {
          PAR_DB_NAME0:{type: "LatLong"},
-         PAR_DB_NAME0:{type: "LatLong"},
+         PAR_DB_NAME1:{type: "LatLong"},
          ...
 }
 ```
-where PAR_DB_NAME must match the parameter ```db_name``` property.
+where each property defines a domain and PAR_DB_NAME must match the parameter ```db_name``` property.
+
+The component comes with some internal validations:
+- if ```onlyNested``` property is true, then it is not allowed for the user to draw a domains external with respect another
+- the user is not allowed to draw a domain if the maximum number of possible domains is reached
 
 
-At the time of writing, the module defines the following usable components:
+##### ```fileupload``` component
 
-- integer -> integer 
-- float
-...
+The ```file``` component lets the user upload one or more files.
+Its ```parameter``` attribute has three more properties:
+```
+ parameter: {
+        ...
+        maxSize: {type: "String"},
+        minUpload: {type: "integer"},
+        maxUpload: {type: "integer"},
+ }
+```
+The ```maxSize``` property is a string defining the maximum size for a single uploaded file.
+This string can contain a simple number - and in that case the measure unit is byte -, but can also contain one measure unit among "kB", "MB" and "GB".
+The other two properties indicates respectively the minimum and the maximum number of files that can be uploaded in the input.
 
-Each input type has already defined its own validation:
-this means that, for example, if a user tries to write a non-integer input, the interface will raise an error.
-Besides this basic validation, also more advanced checks are provided: these will be described in details in each component section.
+Moreover the ```value``` property is an array of strings containing the base64 of the uploaded files.
 
+Finally, the component has also some internal validation:
+- for each uploaded file is checked whether its size exceeds the limit
+- an error message is raised if the number of uploaded files is not within the allowed range.
 
-
-
-
-components like ```fileupload``` have 
-the generic input?
-
-per each component:
-- input/output object
-- features
