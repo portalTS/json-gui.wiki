@@ -61,6 +61,8 @@ Moreover, the expected object has some more properties with respect to the one e
 - ```parameterCategory``` indicates to which category the parameter belongs, and must match the value of one category in the ```parametersCategories``` array.
 - ```computedResult``` is a string containing a function body, in which the developer can define a final computation for the parameter value, that will be used when saving the configuration.
 
+### Get computed results
+
 Finally, inside the object passed to the ```json-gui``` tag, a new property is defined: 
 ```getComputedResults```. This property will contain a function that can be called to retrieve the final values of all parameters inside the form, calculated with their own ```computedResult``` property. 
 This function will return an array structured as follows: 
