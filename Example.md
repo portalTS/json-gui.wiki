@@ -122,7 +122,7 @@ The following listing contains the json file content:
         "maxSize":"3MB",
         "maxUpload":5,
         "minUpload":1,
-        "allowedExtensions": ""
+        "allowedExtensions": "txt"
      }
 
     ]
@@ -130,4 +130,49 @@ The following listing contains the json file content:
 
 }
 
+```
+
+As you can see, for instance, in the two ```datetime``` parameters, named *start_time* and *end_time*, is simply defined a validation to ensure that the *end_time* value is greater than the *start_time* value. Through the whole file, several static and dynamic validation checks are defined, showing how easy it is.
+
+Finally, it is worth noting that, for each parameter, the ```value``` property always contains the current value edited by the user.
+
+The template file is very clean and simple:
+
+```html
+<html ng-app="app">
+ <head>
+  <script src="bower_components/angular/angular.min.js"></script>
+        <script src="bower_components/jquery/dist/jquery.min.js"></script>
+
+        <!-- DEPENDENCIE FOR FILEUPLOAD  -->
+        <script src="bower_components/ng-file-upload/ng-file-upload.js"></script>
+
+        <!-- DEPENDENCIE FOR DATES -->
+        <script src="bower_components/moment/min/moment.min.js"></script>
+
+        <!-- DEPENDENCIE FOR DOMAINS. ADD YOUR API-KEY -->
+        <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBs23W0MKLDsb1-dLHxcx0RcpB_5h3399E&libraries=drawing"></script>
+
+        <!-- BOOTSTRAP DEPENDENCIES -->
+        <script type="text/javascript" src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
+        <link rel="stylesheet" href="bower_components/bootstrap/dist/css/bootstrap.css"/>
+
+        <!-- LIB DEPENDENCIES -->
+        <script src="dist/json-gui.js"></script>
+        <link rel="stylesheet" href="dist/json-gui.css"/>
+
+        <script src="js/mainController.js"></script>
+
+    </head>
+    <body>
+        <div ng-controller="modelController">
+            <json-gui data="data"></json-gui>
+            <div class="row">
+                <div class="col-xs-4 col-xs-offset-4  col-md-2 col-md-offset-5">
+                    <button ng-click="getAllResults()" class="btn btn-success">Save configuration</button>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
 ```
