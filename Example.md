@@ -140,8 +140,8 @@ The template file is very clean and simple:
 
 ```html
 <html ng-app="app">
- <head>
-  <script src="bower_components/angular/angular.min.js"></script>
+    <head>
+        <script src="bower_components/angular/angular.min.js"></script>
         <script src="bower_components/jquery/dist/jquery.min.js"></script>
 
         <!-- DEPENDENCIE FOR FILEUPLOAD  -->
