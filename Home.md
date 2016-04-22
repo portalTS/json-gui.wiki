@@ -51,14 +51,13 @@ Controller:
 
 ```javascript
 $scope.par = {
-               value:14,
+               value: 14,
                displayName: "Age",
                dbName: "my_age",
-               isValid: "if(parameter.value>=dependencies['my_father_age'].value) {"+
-                        "     isValid.valid = false;"+
+               isValid: "if(parameter.value>=dependencies['my_father_age'].value) {         "+
+                        "     isValid.valid = false;                                        "+
                         "     isValid.message = parameter.displayName + 'must be lower than'"+
-                        "                       + dependencies['my_father_age'].value; "+
-                        "}"
+                        "                       + dependencies['my_father_age'].value; }    "
            };
 $scope.dep = ["my_father_age"]
 ```
