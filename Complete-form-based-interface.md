@@ -57,7 +57,18 @@ The first thing to notice is that the ```dependencies``` array is no more separa
 Moreover, the expected object has some more properties with respect to the one expected by the single components:
 - ```parameterType``` indicates the type of the parameter, and can have a value among only seven.
 - ```parameterCategory``` indicates to which category the parameter belongs, and must match the value of one category in the ```parametersCategories``` array.
-- ```computedResult``` is a string containing a function body, in which the developer can define a final computation for the parameter value, that will be used when saving the configuration.
+- ```computedResult``` is a string containing a function body, in which the developer can define a final computation for the parameter value, that will be used when saving the configuration. Inside this body, as it is in the ```isValid``` property, the user can refer to the ```parameter``` object and the ```dependencies``` array.
+
+The example in the following listing refers to a *my_age* parameter that is dependent to a *my_father_age* one.
+```javascript
+{
+   ...
+   dbName: "my_age",
+   dependencies: ["my_father_age"],
+   computedResult: "return dependencies['my_father_age'].value - parameter.value"
+}
+
+```
 
 ### Get computed results
 
@@ -77,5 +88,5 @@ This function will return an array structured as follows:
 where ```name``` contains the ```dbName``` of the parameter, and the type of the ```value``` property mirrors the parameterType value.
 
 
-A complete example is provided inside the library project:
-in particular, the ```index.html``` file represents the template, while in the controller, inside the ```js/mainController.js``` file, the ```json/wrf-arw.json``` file is parsed.
+A complete example, that is also included in the project, is given [here]().
+In particular, the ```index.html``` file represents the template, while in the controller, inside the ```js/mainController.js``` file, the ```json/wrf-arw.json``` file is parsed.
