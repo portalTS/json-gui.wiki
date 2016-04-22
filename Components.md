@@ -15,7 +15,7 @@ The following listing describes the basic structure for these two objects:
 ```
 
 As for the ```parameter``` object, the ```displayName``` property is the named displayed in the interface, while ```dbName``` is the name used to address the parameter and must be unique (it is like an 'id'). The ```value``` property always contains the current value of the parameter and its type depends on the parameter type.
-The ```isValid``` and ```computedResult``` properties are two strings containing a function definition: the former is used to validate the parameter value against the values of the dependencies defined in the ```dependencies``` array; the latter is useful if a final computation or transformation of the inserted value is needed.
+The ```isValid``` property is a string containing a function definition and is used to validate the parameter value against the values of the dependencies defined in the ```dependencies``` array.
 
 In the example shown in the following listings, it is assumed the existence of a parameter named ```my_father_age```
 
