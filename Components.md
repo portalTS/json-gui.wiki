@@ -148,7 +148,7 @@ Its ```parameter``` attribute has four more properties:
         maxSize: {type: "String"},
         allowedExtensions: {type: "string| array of strings"},
         minUpload: {type: "integer"},
-        maxUpload: {type: "integer"},
+        maxUpload: {type: "integer"}
  }
 ```
 The ```maxSize``` property is a string defining the maximum size for a single uploaded file.
