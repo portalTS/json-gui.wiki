@@ -176,3 +176,28 @@ The template file is very clean and simple:
     </body>
 </html>
 ```
+Finally, the controller: 
+```javascript
+var app = angular.module('app', ['json-gui']).config(function(){
+});
+app.run(function(){
+
+})
+
+
+app.controller('modelController', function($scope, $timeout) {
+    $scope.parseModelFromJson = function(url) {
+        $.getJSON(url, function(data) {
+            $scope.data = data;
+            console.log($scope.data);
+        });
+    }
+    $scope.data = $scope.parseModelFromJson("/json/wrf-arw.json");
+
+    $scope.getAllResults = function(){
+      $scope.results =  $scope.data.getComputedResults();
+      console.log($scope.results);
+    }
+});
+
+```
