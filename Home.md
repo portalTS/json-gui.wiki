@@ -1,7 +1,7 @@
 ## Introduction 
 
-Json-Gui is a front-end module that dynamically generates a full-featured form-based web interface, including validation and constraints. 
-Starting from a formal JSON configuration describing a list of inputs (that can be a select, a text or integer input or other types), this module is able to build a form frame interface, with standard type - but also personalized - validation, also giving the possibility to define any constraint between inputs. 
+Json-Gui is an **AngularJS** front-end module that dynamically generates a full-featured form-based web interface, including validation and constraints. 
+Starting from a formal JSON configuration object describing a list of inputs (that can be a select, a text or integer input or other types), this module is able to build a form frame interface, with standard type - but also personalized - validation, also giving the possibility to define any constraint between inputs. 
 Json-Gui is implemented as a front-end library, developed as a set of reusable AngularJS directive, each of which implements an input type adding internal validation.
 
 This module simplifies and automatizes the design and the implementation of a standard web interface, reducing the development time.
