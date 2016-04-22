@@ -5,9 +5,9 @@ Starting from a formal JSON configuration object describing a list of inputs (th
 Json-Gui is implemented as a front-end library, developed as a set of reusable AngularJS directive, each of which implements an input type adding internal validation.
 
 This module simplifies and automatizes the design and the implementation of a standard web interface, reducing the development time.
-In particular, in a scenario where the scientist request for a modification or an update on the user interface, the ability to modify the interface simply changing a configuration object allows a faster development cycle, especially when the scientist can not provide a complete and punctual specification document.
+In particular, in a scenario where the customer requests for a modification or an update on the user interface, the ability to modify the interface simply changing a configuration object allows a faster development cycle, especially when the customer can not provide a complete and punctual specification document.
 
-This file will contain a list of parameters, each one with various properties that will define their behavior.
+This configuration object will contain a list of parameters, each one with various properties that will define their behavior.
 In the following, the input, the process and the output of this module are described in details. 
 
 As described in the README file, the developer has two options: 
@@ -17,7 +17,7 @@ As described in the README file, the developer has two options:
 
 A basic usage for building a complete form-based interface is given [here](https://github.com/portalTS/json-gui/wiki/Complete-form-based-interface).
 
-In the following, a list of each component of this module is given. 
+In the following, the component's list of this module is given. 
 
 
 ## Components
@@ -38,8 +38,8 @@ The following listing describes the basic structure for these two objects:
  dependencies: [ {type:"string"}, ... ]
 ```
 
-As for the ```parameter``` object, the ```displayName``` property is the named used in the interface, while ```dbName``` is the name used to address the parameter and must be unique. The ```value``` property always contains the current value of the parameter and its type depends on the parameter type.
-The ```isValid``` and ```computedResult``` properties are two strings containing a function definition: the former is used to validate the parameter value against the values of the dependencies defined in the ```dependencies``` array; the latter is useful if a final computation of the inserted value is needed.
+As for the ```parameter``` object, the ```displayName``` property is the named displayed in the interface, while ```dbName``` is the name used to address the parameter and must be unique (it is like an 'id'). The ```value``` property always contains the current value of the parameter and its type depends on the parameter type.
+The ```isValid``` and ```computedResult``` properties are two strings containing a function definition: the former is used to validate the parameter value against the values of the dependencies defined in the ```dependencies``` array; the latter is useful if a final computation or transformation of the inserted value is needed.
 
 In the example shown in the following listings, it is assumed the existence of a parameter named ```my_father_age```
 
@@ -108,7 +108,7 @@ Moreover the ```value``` property is expected to be the Javascript Date object.
 
 ##### ```domains``` component
 
-The ```domains``` component is useful to draw and refer to rectangles domains on a map.
+The ```domains``` component is useful to draw and refer to rectangles domains on a map. A *domain* is a selection of a geographical area.
 Its ```parameter``` attribute has four more properties:
 ```
  parameter: {
