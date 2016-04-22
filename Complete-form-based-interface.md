@@ -16,7 +16,7 @@ $.getJSON("url_to_json_file", function(data) {
 
 The expected ```data```  object have the following structure:
 
-```json
+```javascript
 {
   name: {type: "string"} ,
   dbName: {type: "string"} ,
@@ -38,7 +38,7 @@ This allows the interface to cluster the parameters into different categories, w
 The ```value``` property, that must be unique inside the ```parametersCategories``` array, is used to link each parameter to the belonging category.
 
 In fact, the parameter object expected by the ```json-gui``` component, is slightly different to the one defined in in the project Wiki home page, as shown in the following listing.
-```json
+```javascript
  parameter: {
         value: {type: "parameterType"},
         displayName: {type:"string"},
@@ -65,7 +65,7 @@ Finally, inside the object passed to the ```json-gui``` tag, a new property is d
 ```getComputedResults```. This property will contain a function that can be called to retrieve the final values of all parameters inside the form, calculated with their own ```computedResult``` property. 
 This function will return an array structured as follows: 
 
-```json
+```javascript
 [
   {
     name: {type:"string"},
