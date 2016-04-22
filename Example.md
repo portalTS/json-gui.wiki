@@ -151,7 +151,7 @@ The template file is very clean and simple:
         <script src="bower_components/moment/min/moment.min.js"></script>
 
         <!-- DEPENDENCIE FOR DOMAINS. ADD YOUR API-KEY -->
-        <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBs23W0MKLDsb1-dLHxcx0RcpB_5h3399E&libraries=drawing"></script>
+        <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=drawing"></script>
 
         <!-- BOOTSTRAP DEPENDENCIES -->
         <script type="text/javascript" src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
