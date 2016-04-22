@@ -28,7 +28,7 @@ Each component expects 2 attributes to be defined:
 - ```dependencies```: an array containing the names of the parameters against which the current one is validated.
 
 The following listing describes the basic structure for these two objects:
-```
+```javascript
  parameter: {
         value:{type: "parameterType"},
         displayName: {type:"string"},
@@ -44,12 +44,12 @@ The ```isValid``` and ```computedResult``` properties are two strings containing
 In the example shown in the following listings, it is assumed the existence of a parameter named ```my_father_age```
 
 Template: 
-```
+```html
   <integer parameter="par" dependencies="dep"></integer>
 ```
 Controller:
 
-```
+```javascript
 $scope.par = {
                value:14,
                displayName: "Age",
@@ -64,7 +64,7 @@ $scope.dep = ["my_father_age"]
 ```
 Two things have to be notice in the shown example: the first is that the property used for addressing the dependencies is always ```db_name```; the second is that the ```isValid``` property contains a function body in which an ```isValid``` object is defined with the following structure
 
-```
+```javascript
 isValid: {
             valid: {type: "boolean"},
             message: {type: "string"}
@@ -95,7 +95,7 @@ In the following, the specialized input is described for each component type.
 ##### ```datetime``` component
 
 The ```datetime``` component ```parameter``` attribute has two more properties:
-```
+```javascript
  parameter: {
         ...
         hasDate: {type: "boolean"},
@@ -110,7 +110,7 @@ Moreover the ```value``` property is expected to be the Javascript Date object.
 
 The ```domains``` component is useful to draw and refer to rectangles domains on a map. A *domain* is a selection of a geographical area.
 Its ```parameter``` attribute has four more properties:
-```
+```javascript
  parameter: {
         ...
         center: {type: "LatLong"},
@@ -120,7 +120,7 @@ Its ```parameter``` attribute has four more properties:
  }
 ```
 where the ```LatLong``` type is defined as follows:
-```
+```javascript
 LatLong: {
             lat: {type:"float"},
             long: {type:"float"}
@@ -133,7 +133,7 @@ while the ```maxDomains``` value indicates the maximum number of domains the use
 
 Moreover, the ```value``` property is expected to be structured as follows:
 
-```
+```javascript
 value: {
          PAR_DB_NAME0:{type: "LatLong"},
          PAR_DB_NAME1:{type: "LatLong"},
@@ -151,7 +151,7 @@ The component comes with some internal validations:
 
 The ```file``` component lets the user upload one or more files.
 Its ```parameter``` attribute has three more properties:
-```
+```javascript
  parameter: {
         ...
         maxSize: {type: "String"},
