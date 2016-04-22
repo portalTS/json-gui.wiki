@@ -7,16 +7,14 @@ To add a complete form-base frame interface to your web application, you only ha
 The tag needs a single attribute named ```data```.
 
 The following listing shows the controller in which the data object is extracted from the json file.
-```
+```json
 $.getJSON("url_to_json_file", function(data) {
             $scope.data = data;
         });
 ```
 
-A complete example is provided inside the library project:
-in particular, the ```index.html``` file represents the template, while in the controller, inside the ```js/mainController.js``` file, the ```json/wrf-arw.json``` file is parsed.
 
-As can be seen in the json file, the expected object have the following structure:
+The expected ```data```  object have the following structure:
 
 ```
 {
@@ -77,3 +75,7 @@ This function will return an array structured as follows:
 ]
 ```
 where ```name``` contains the ```dbName``` of the parameter, and the type of the ```value``` property mirrors the parameterType value.
+
+
+A complete example is provided inside the library project:
+in particular, the ```index.html``` file represents the template, while in the controller, inside the ```js/mainController.js``` file, the ```json/wrf-arw.json``` file is parsed.
