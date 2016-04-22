@@ -67,6 +67,22 @@ Besides this basic type validation, also more specialized checks are provided fo
 Moreover some component types expect their ```parameter``` input to be specialized, depending on the component type.
 In the following, the specialized input is described for each component type.
 
+##### ```select``` component
+The select component does not have specialized properties, but the ```value``` property is expected to be structured like this
+```javascript
+ parameter: {
+        value:  [
+                  {
+                    name: {type:"string"},   
+                    value: {type:"integer"}
+                  },
+                  ...
+                ]
+        ...
+ }
+```
+In particular, the expected value is an array of object, each of which defines a select option, with its value and name to be displayed.
+
 ##### ```datetime``` component
 
 The ```datetime``` component ```parameter``` attribute has two more properties:
