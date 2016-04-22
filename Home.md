@@ -149,18 +149,24 @@ The component comes with some internal validations:
 ##### ```fileupload``` component
 
 The ```file``` component lets the user upload one or more files.
-Its ```parameter``` attribute has three more properties:
+Its ```parameter``` attribute has four more properties:
 ```javascript
  parameter: {
         ...
         maxSize: {type: "String"},
+        allowedExtensions: {type: "string| array of strings"},
         minUpload: {type: "integer"},
         maxUpload: {type: "integer"},
  }
 ```
 The ```maxSize``` property is a string defining the maximum size for a single uploaded file.
 This string can contain a simple number - and in that case the measure unit is byte -, but can also contain one measure unit among "kB", "MB" and "GB".
-The other two properties indicates respectively the minimum and the maximum number of files that can be uploaded in the input.
+The ```allowedExtensions``` property is useful to restrict the allowed extensions of the files that can be uploaded.
+This property can have two different types:
+- string, for example "jpeg", to indicate a single allowed extension
+- array of strings, for example ["jpeg", "png"], to allow more than one extension
+
+The other two properties indicate respectively the minimum and the maximum number of files that can be uploaded in the input.
 
 Moreover the ```value``` property is an array of strings containing the base64 of the uploaded files.
 
