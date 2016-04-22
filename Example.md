@@ -201,3 +201,7 @@ app.controller('modelController', function($scope, $timeout) {
 });
 
 ```
+In the controller, we define an AngularJS module, passing to it the ```json-gui``` module as a dependencie.
+Then, we define to functions: 
+the first is used - right below its definition - in order to retrieve data from the json file;
+the second, instead, is used - when the user clicks on the button defined in the template - to collect the computed results object from the form.
