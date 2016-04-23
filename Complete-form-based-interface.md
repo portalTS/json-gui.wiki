@@ -28,7 +28,7 @@ The expected ```data```  object have the following structure:
       ...
   ],
   parameters: [{type: "parameter"}, {type: "parameter"}, ...]
-
+}
 ```
 where the ```parameters``` array contains a list of parameters basically structured as described in the project Wiki home page.
 
