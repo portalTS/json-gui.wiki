@@ -100,42 +100,71 @@ Moreover the ```value``` property is expected to be the Javascript Date object.
 ##### ```domains``` component
 
 The ```domains``` component is useful to draw and refer to rectangle domains on a map. A *domain* is a selection of a geographical area on a map.
-Its ```parameter``` attribute has four more properties:
+However, despite its name, the component also allows the user to add markers - single geographical points - on the map.
+Its ```parameter``` attribute has the following more properties:
 ```javascript
  parameter: {
         ...
-        center: {type: "LatLong"},
+        center: {
+                   lat: {type:"float"},
+                   long: {type:"float"}
+        },
         mapZoom: {type: "integer"},
         onlyNested: {type: "boolean"},
-        maxDomains: {type: "integer"}
+        maxDomains: {type: "integer"},
+        maxMarkers: {type: "integer"},
+        drawDomains: {type: "boolean"},
+        drawMarkers: {type: "boolean"}
  }
 ```
 where the ```LatLong``` type is defined as follows:
 ```javascript
-LatLong: {
-            lat: {type:"float"},
-            long: {type:"float"}
-}
+
 ```
 The ```center``` property defines the Geographical point to which the map is centered in initialization;
 the ```mapZoom``` property defines the initial zoom for the map;
 the ```onlyNested``` boolean property indicates if the user is forced to draw only nested domains or not;
-while the ```maxDomains``` value indicates the maximum number of domains the user can draw.
+the ```maxDomains``` value indicates the maximum number of domains the user can draw,
+in the same way, the ```maxMarkers``` indicates the maximum number of domains the user can add,
+while the last two boolean properties, ```drawDomains``` and ```drawMarkers```, establish if the user can draw, respectively, domains and markers on the map.
 
-Moreover, the ```value``` property is expected to be structured as follows:
+Moreover, the ```value``` property is expected to be an object with two properties: ```domains``` and ```markers```, each of which is an array: the former contains objects of type *Domains*, while the latter contains *LatLong* objects, as can be seen in the following listing.
 
 ```javascript
 value: {
-         PAR_DB_NAME0:{type: "LatLong"},
-         PAR_DB_NAME1:{type: "LatLong"},
+         domains: [{type: "Domains"}, ...],
+         markers: [{type: "LatLong"}, ...]
          ...
 }
-```
-where each property defines a domain and PAR_DB_NAME must match the parameter ```db_name``` property.
+...
 
-The component comes with some internal validations:
-- if ```onlyNested``` property is true, then it is not allowed for the user to draw a domains external with respect another
+Domains: {
+           id: {type: "integer"},
+           southWest: {
+                          lat: {type:"float"},
+                          long: {type:"float"}
+           },
+           northEast: {
+                          lat: {type:"float"},
+                          long: {type:"float"}
+           },
+}
+
+LatLong: {
+            id: {type: "integer"}, 
+            lat: {type:"float"},
+            long: {type:"float"}
+}
+```
+where the *southWest* and the *northEast* properties of the *Domains* object represent the two opposite vertices of the rectangle domain.
+One thing to be noticed is that each object inside the two arrays must have an ```id``` property, and its value must be unique inside the array. 
+
+Finally, the component comes with some internal validations:
+- if the ```onlyNested``` property is true, then it is not allowed for the user to draw a domains external with respect another
 - the user is not allowed to draw a domain if the maximum number of possible domains is reached
+- in the same way, the user is not allowed to draw a marker if the maximum number of possible markers is reached
+- if the ```drawDomains``` property is false, the user can not draw any domain
+- similarly, if the ```drawMarkers``` property is false, the user can not draw any marker
 
 
 ##### ```fileupload``` component
