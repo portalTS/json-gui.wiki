@@ -101,7 +101,8 @@ Moreover the ```value``` property is expected to be the Javascript Date object.
 
 The ```domains``` component is useful to draw and refer to rectangle domains on a map. A *domain* is a selection of a geographical area on a map.
 However, despite its name, the component also allows the user to add markers - single geographical points - on the map.
-Its ```parameter``` attribute has the following more properties:
+
+Its ```parameter``` attribute has some more properties, described below:
 ```javascript
  parameter: {
         ...
