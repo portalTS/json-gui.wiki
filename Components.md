@@ -21,7 +21,7 @@ In the example shown in the following listings, it is assumed the existence of a
 
 Template: 
 ```html
-  <integer parameter="par" dependencies="dep"></integer>
+  <integer json-input parameter="par" dependencies="dep"></integer>
 ```
 Controller:
 
