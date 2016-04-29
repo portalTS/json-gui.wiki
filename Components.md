@@ -9,13 +9,15 @@ The following listing describes the basic structure for these two objects:
         value:{type: "parameterType"},
         displayName: {type:"string"},
         dbName: {type:"string"},
-        isValid: {type: "string"}
+        isValid: {type: "string"},
+        required: {type:"string"}
  }
  dependencies: [ {type:"string"}, ... ]
 ```
 
 As for the ```parameter``` object, the ```displayName``` property is the named displayed in the interface, while ```dbName``` is the name used to address the parameter and must be unique (it is like an 'id'). The ```value``` property always contains the current value of the parameter and its type depends on the parameter type.
 The ```isValid``` property is a string containing a function definition and is used to validate the parameter value against the values of the dependencies defined in the ```dependencies``` array.
+Finally, the ```required``` property is a boolean that defines whether the field is required: if it is true, it enforces the validation against an empty value. It is worth noting, that for the ```select``` and ```fileupload``` types, this property is not required: for the first, is not required because a value is always selected, while, for the second, the validation is enforced by two properties ```minUpload``` and ```maxUpload``` (see the ```fileupload``` section for details).
 
 In the example shown in the following listings, it is assumed the existence of a parameter named ```my_father_age```
 
