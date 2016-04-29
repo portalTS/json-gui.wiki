@@ -47,8 +47,8 @@ In fact, the parameter object expected by the ```json-gui``` component, is sligh
         parameterType: {type: "enum('float', 'integer', 'text', 'datetime', 'domains', 'select', 'fileupload')"},
         parameterCategory: {type: "integer"},
         computedResult: {type: "string"},
-        dependencies: [{type:"string"}, ...]
-
+        dependencies: [{type:"string"}, ...],
+        required: {type: "boolean"}
 
  }
 ```
