@@ -10,7 +10,7 @@ The following listing describes the basic structure for these two objects:
         displayName: {type:"string"},
         dbName: {type:"string"},
         isValid: {type: "string"},
-        required: {type:"string"}
+        required: {type:boolean}
  }
  dependencies: [ {type:"string"}, ... ]
 ```
@@ -21,6 +21,20 @@ The ```isValid``` property is a string containing a function definition and is u
 Finally, the ```required``` property is a boolean that defines whether the field is required: if it is true, it enforces the validation against an empty value. 
 
 It is worth noting, that for the ```select``` and ```fileupload``` types, this property is not required: for the first, is not required because a value is always selected, while, for the second, the validation is enforced by two properties ```minUpload``` and ```maxUpload``` (see the ```fileupload``` section for details).
+
+As for the ```domains``` type, instead, the ```required``` property is not a boolean but an object containing two properties:
+
+```javascript
+ parameter: {
+        ...
+        required: {
+                    markers: {type:"boolean"},
+                    domains: {type:"boolean"},
+        }
+        ...
+ }
+```
+These two properties define the ```required``` property for each one of the two possible inputs for the ```domains``` parameter.
 
 In the example shown in the following listings, it is assumed the existence of a parameter named ```my_father_age```
 
