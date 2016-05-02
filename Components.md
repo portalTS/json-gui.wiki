@@ -197,7 +197,7 @@ Its ```parameter``` attribute has four more properties:
 ```javascript
  parameter: {
         ...
-        maxSize: {type: "String"},
+        maxSize: {type: "string"},
         allowedExtensions: {type: "string| array of strings"},
         minUpload: {type: "integer"},
         maxUpload: {type: "integer"}
@@ -212,7 +212,14 @@ This property can have two different types:
 
 The other two properties indicate respectively the minimum and the maximum number of files that can be uploaded in the input.
 
-Moreover the ```value``` property is an array of strings containing the base64 of the uploaded files.
+Moreover the ```value``` property is an array with the following structure:
+```javascript
+ value: {
+        data: {type: "string"},
+        fileName: {type: "string"}
+ }
+```
+in which the ```fileName``` property contains the name of the uploaded file, while the ```data``` property contains the file data in the base64 format.
 
 Finally, the component has also some internal validation:
 - for each uploaded file is checked whether its size exceeds the limit
