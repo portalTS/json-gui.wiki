@@ -27,6 +27,7 @@ As for the ```domains``` type, instead, the ```required``` property is not a boo
 ```javascript
  parameter: {
         ...
+        parameterType:"domains",
         required: {
                     markers: {type:"boolean"},
                     domains: {type:"boolean"},
@@ -131,6 +132,7 @@ Its ```parameter``` attribute has some more properties, described below:
         },
         mapZoom: {type: "integer"},
         onlyNested: {type: "boolean"},
+        allowMarkersOutDomains: {type: "boolean"},
         maxDomains: {type: "integer"},
         maxMarkers: {type: "integer"},
         drawDomains: {type: "boolean"},
@@ -144,6 +146,7 @@ where the ```LatLong``` type is defined as follows:
 The ```center``` property defines the Geographical point to which the map is centered in initialization;
 the ```mapZoom``` property defines the initial zoom for the map;
 the ```onlyNested``` boolean property indicates if the user is forced to draw only nested domains or not;
+the ```allowMarkersOutDomains``` property sets the possibility to draw markers out of a domain; if this property is set to false while ```onlyNested``` is true, the user will not be able to draw any marker external to the outer domain; on the contrary, if ```onlyNested``` property is set to false, the user will not be able to draw markers external to any domain.
 the ```maxDomains``` value indicates the maximum number of domains the user can draw,
 in the same way, the ```maxMarkers``` indicates the maximum number of domains the user can add,
 while the last two boolean properties, ```drawDomains``` and ```drawMarkers```, establish if the user can draw, respectively, domains and markers on the map.
