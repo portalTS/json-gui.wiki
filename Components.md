@@ -10,8 +10,8 @@ The following listing describes the basic structure for these two objects:
         displayName: {type:"string"},
         dbName: {type:"string"},
         isValid: {type: "string"},
-        disabled: {type:boolean}, 
-        required: {type:boolean}
+        disabled: {type:"boolean"}, 
+        required: {type:"boolean"}
  }
  dependencies: [ {type:"string"}, ... ]
 ```
@@ -221,7 +221,7 @@ The other two properties indicate respectively the minimum and the maximum numbe
 Moreover the ```value``` property is an array with the following structure:
 ```javascript
  value: {
-        data: {type: "string"},
+        data: {type: "base64 string"},
         fileName: {type: "string"}
  }
 ```
