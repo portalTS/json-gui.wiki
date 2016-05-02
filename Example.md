@@ -23,6 +23,8 @@ The following listing contains the json file content:
         "value":54,
         "displayName":"Grid Spacing",
         "dbName": "grid_spacing",
+        "required": true,
+        "disabled": true,
         "dependencies":["parental_grid_ratio"],
         "computedResult":"return parameter.value*3;",
         "parameterCategory":3,
@@ -30,6 +32,8 @@ The following listing contains the json file content:
     },
     { "parameterType":"datetime",
       "value":"Mon Oct 26 2015 00:00:00 GMT+0100 (CET)",
+      "required": true,
+      "disabled": true,
       "displayName":"Start time",
       "dbName": "start_time",
       "dependencies":["end_time"],
@@ -45,6 +49,8 @@ The following listing contains the json file content:
         "displayName":"End time",
         "dbName": "end_time",
         "dependencies":["start_time"],
+        "required": false,
+        "disabled": true,
         "parameterCategory":2,
         "hasDate": true,
         "hasTime":true,
@@ -54,6 +60,8 @@ The following listing contains the json file content:
     {
         "parameterType":"integer",
         "value":18,
+        "required": true,
+        "disabled": true,
         "displayName":"Parental Grid Ratio",
         "dbName": "parental_grid_ratio",
         "parameterCategory":4,
@@ -65,6 +73,7 @@ The following listing contains the json file content:
         "parameterType":"select",
         "value":1,
         "displayName":"Physics",
+        "disabled": true,
         "dbName": "physics",
         "parameterCategory":4,
         "values": [{"name":"Option 1", "value":0}, {"name":"Option 2", "value":1}],
@@ -78,28 +87,82 @@ The following listing contains the json file content:
         "mapZoom":8,
         "parameterCategory":1,
         "value":{
-          "wrfdomains0": {
+          "domains": [
+          {
+            "id": 32569,
             "southWest": {"lat":43.496, "long":8.0209},
             "northEast": {"lat":46.496, "long":10.0209}
           },
-          "wrfdomains1": {
+          {
+            "id": 32570,
             "southWest":{"lat":43.996, "long":8.6209},
             "northEast":{"lat":45.496, "long":9.8209}
           },
-          "wrfdomains2": {
+          {
+            "id": 32571,
             "southWest":{"lat":44.796, "long":9.2209},
             "northEast":{"lat":45.096, "long":9.5209}
           }
+        ],
+        "markers": [
+            {"lat":44.42593442145313, "long":8.914546966552734, "id": 234567}
+         ]
         } ,
-        "displayName":"Domains",
+        "displayName": "Domains",
         "dbName": "wrfdomains",
-        "dependencies":[],
-        "parameterCategory":1,
-        "onlyNested":true,
-        "maxDomains":4,
-        "computedResult":"var val = parameter.value; var keys =Object.keys(val);var retString = '';for(var i=1;i<=keys.length;i++){retString+='Domain number'+i+' - South-West: ('+val[keys[i-1]].southWest.lat+', '+val[keys[i-1]].southWest.long+') North-East: ('+val[keys[i-1]].northEast.lat+', '+val[keys[i-1]].northEast.long+')';}return retString;",
-        "isValid":""
+        "dependencies": [],
+        "required": true,
+        "disabled": false,
+        "parameterCategory": 1,
+        "onlyNested": true,
+        "allowMarkersOutDomains": false,
+        "maxDomains": 2,
+        "maxMarkers": 2,
+        "required": {"markers":false, "domains":true},
+        "drawDomains": true,
+        "drawMarkers": true,
+        "computedResult": "var val = parameter.value.domains;var retString = '';for(var i=1;i<=val.length;i++){retString+='Domain number'+i+' - South-West: ('+val[i-1].southWest.lat+', '+val[i-1].southWest.long+') North-East: ('+val[i-1].northEast.lat+', '+val[i-1].northEast.long+')';}return retString;",
+        "isValid": "if(parameter.value.domains.length==4) isValid.valid=false; isValid.message = 'Length must be different from 4';"
     },
+      {
+            "parameterType":"domains",
+            "center": {"lat":45.496,"long":8.9209},
+            "mapZoom":8,
+            "parameterCategory":1,
+            "value":{
+              "domains": [
+              {
+                "id": 32569,
+                "southWest": {"lat":45.496, "long":8.0209},
+                "northEast": {"lat":46.496, "long":10.0209}
+              },
+              {
+                "id": 32571,
+                "southWest":{"lat":44.796, "long":9.2209},
+                "northEast":{"lat":45.096, "long":9.5209}
+              }
+            ],
+            "markers": [
+                {"lat":44.42593442145313, "long":8.954546966552734, "id": 234567},
+                {"lat":46.42593442145313, "long":8.954546966552734, "id": 234568},
+                {"lat":44.9570, "long":9.4373, "id": 234569}
+             ]
+            } ,
+            "displayName": "Domains",
+            "dbName": "otherdomains",
+            "dependencies": [],
+            "required": {"markers":true, "domains":false},
+            "disabled": false,
+            "parameterCategory": 1,
+            "onlyNested": false,
+            "allowMarkersOutDomains": false,
+            "maxDomains": 3,
+            "maxMarkers": 3,
+            "drawDomains": true,
+            "drawMarkers": true,
+            "computedResult": "var val = parameter.value.domains;var retString = '';for(var i=1;i<=val.length;i++){retString+='Domain number'+i+' - South-West: ('+val[i-1].southWest.lat+', '+val[i-1].southWest.long+') North-East: ('+val[i-1].northEast.lat+', '+val[i-1].northEast.long+')';}return retString;",
+            "isValid": "if(parameter.value.domains.length==4) isValid.valid=false; isValid.message = 'Length must be different from 4';"
+        },
      {
         "parameterType":"text",
         "value":"Prova",
@@ -107,29 +170,34 @@ The following listing contains the json file content:
         "parameterCategory":6,
         "dbName": "description",
         "dependencies":[],
+        "disabled": true,
+        "required": true,
         "computedResult":"return parameter.value;",
         "isValid":""
     },
      {
        "parameterType":"fileupload",
-        "value":[],
+        "value":[
+          {
+            "fileName": "composer.json",
+            "data":"data:application/json;base64,ewogICAgInJlcXVpcmUiOiB7CiAgICAgICAgInNsaW0vc2xpbSI6ICIyLioiLAogICAgICAgICJqNG1pZS9pZGlvcm0iOiAiMS41LjEiLAogICAgICAgICJnaW5xL2dpbnEiOiAiMC4yLjIiLAogICAgICAgICJmbHluc2FybXkvc2xpbS1tb25vbG9nIjogIjEuMC4wIiwKICAgICAgICAianVzdGlucmFpbmJvdy9qc29uLXNjaGVtYSI6ICJ+MS4zIgogICAgfSwKICAgICJhdXRvbG9hZCI6IHsKICAgICAgICAicHNyLTQiOiB7CiAgICAgICAgICAgICJNeVxcIjogImNsYXNzZXMvIgogICAgICAgIH0KICAgIH0KfQo="
+          }
+        ],
         "displayName":"Upload namelist",
         "dbName": "upload",
         "parameterCategory":5,
+        "disabled": false,
         "dependencies":[],
         "computedResult":"return parameter.value;",
         "isValid":"",
         "maxSize":"3MB",
         "maxUpload":5,
         "minUpload":1,
-        "allowedExtensions": "txt"
+        "allowedExtensions": ""
      }
 
     ]
-
-
 }
-
 ```
 
 As you can see, for instance, in the two ```datetime``` parameters, named *start_time* and *end_time*, is simply defined a validation to ensure that the *end_time* value is greater than the *start_time* value. Through the whole file, several static and dynamic validation checks are defined, showing how easy it is.
