@@ -18,7 +18,7 @@ $.getJSON("url_to_json_file", function(data) {
 ```
 
 
-The expected ```data```  object have the following structure:
+The expected ```data```  object has the following structure:
 
 ```javascript
 {
