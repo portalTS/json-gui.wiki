@@ -94,10 +94,10 @@ Moreover some component types expect their ```parameter``` input to be specializ
 In the following, the specialized input is described for each component type.
 
 ##### ```select``` component
-The select component does not have specialized properties, but the ```value``` property is expected to be structured like this
+The select component have a specialized property named ```values```, which is structured like this, and defines the possible values of the component:
 ```javascript
  parameter: {
-        value:  [
+        values:  [
                   {
                     name: {type:"string"},   
                     value: {type:"integer"}
@@ -107,7 +107,7 @@ The select component does not have specialized properties, but the ```value``` p
         ...
  }
 ```
-In particular, the expected value is an array of object, each of which defines a select option, with its value and name to be displayed.
+Moreover the ```value``` property is an integer which correspond to the property with the same name of the ```values``` array.
 
 ##### ```datetime``` component
 
