@@ -1,8 +1,8 @@
 As an alternative of using the whole form interface, the developer can define single standalone input components, adding personalized validation and constraints.
-Each component expects 2 attributes to be defined:
+Each component expects 3 attributes to be defined:
 - ```parameter```: an object containing the parameter description
 - ```dependencies```: an array containing the names of the parameters against which the current one is validated.
-
+- ```validation``` [optional]: a boolean that indicates if the field should be validated.
 The following listing describes the basic structure for these two objects:
 ```javascript
  parameter: {
