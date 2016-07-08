@@ -37,7 +37,7 @@ Data
         "name": {"type": "string"},
         "dbName": {"type": "string"},
         "parametersCategory":  {"type": "array", "items": { "$ref": "/ParameterCategory"}},
- "parameters":  {"type": "array", "items": { "$ref": "/Parameter"}},
+        "parameters":  {"type": "array", "items": { "$ref": "/Parameter"}},
         "type": {"type": "string"}
     },
     "required": [
@@ -59,7 +59,7 @@ ParameterCategory
         "value": {"type": "integer"}
     },
     "required": [
-"name",
+       "name",
        "value"
     ]
 }
@@ -72,69 +72,69 @@ Parameter
     "properties": {
         "displayName": {"type": "string"},
         "dbName": {"type": "string"},
- "isValid": {"type": "string"},
+         "isValid": {"type": "string"},
         "parameterCategory": {"type": "integer"},
- "parameterType": {
-"type": "string",
-"oneOf": [
-		{"format": "float"},
-		{"format": "integer"},
-		{"format": "text"},
-		{"format": "datetime"},
-		{"format": "domains"},
-		{"format": "select"},
-		{"format": "fileupload"}
-]
- },
+        "parameterType": {
+                "type": "string",
+                "oneOf": [
+		        {"format": "float"},
+        		{"format": "integer"},
+	        	{"format": "text"},
+		        {"format": "datetime"},
+        		{"format": "domains"},
+	        	{"format": "select"},
+		        {"format": "fileupload"}
+                ]
+         },
         "value": {
         	"type": "object",
        		"oneOf": [
-		{"$ref": "/DomainsValue"},
-		{"$ref": "/FileUploadValue"},
-		{"$ref": "/IntegerOrSelectValue"},
-		{"$ref": "/FloatValue"},
+		        {"$ref": "/DomainsValue"},
+        		{"$ref": "/FileUploadValue"},
+	        	{"$ref": "/IntegerOrSelectValue"},
+		        {"$ref": "/FloatValue"},
 			{"$ref": "/TextOrDateTimeValue"}
-]
+                ]
         },
- "dependencies":  {"type": "array", "items": { "type": "string"}},
- "computedResult": {"type": "string"},
- "required": {"type": "boolean"},
- "disabled": {"type": "boolean"},
- "values": {"type": "array", "items": { "$ref": "/SelectValues"}},
- "hasDate": {"type": "boolean"},
- "hasTime": {"type": "boolean"},
- "center": {"type": "object", "$ref": "/Point"},
- "mapZoom": {"type": "integer"},
- "onlyNested": {"type": "boolean"},
- "allowMarkersOutDomains": {"type": "boolean"},
- "maxDomains": {"type": "integer"},
- "maxMarkers": {"type": "integer"},
- "drawDomains": {"type": "boolean"},
- "drawMarkers": {"type": "boolean"},
- "maxSize": {"type": "string"},
- "minUpload": {"type": "integer"},
- "maxUpload": {"type": "integer"},
- "allowedExtensions": {
-"type": {
-"oneOf":[
-{"type": "string"},
-{"type": "array", "items": {"type": "string"}}
-]
-}
-        },
- "maxUpload": {"type": "integer"}
+         "dependencies":  {"type": "array", "items": { "type": "string"}},
+         "computedResult": {"type": "string"},
+         "required": {"type": "boolean"},
+         "disabled": {"type": "boolean"},
+         "values": {"type": "array", "items": { "$ref": "/SelectValues"}},
+         "hasDate": {"type": "boolean"},
+         "hasTime": {"type": "boolean"},
+         "center": {"type": "object", "$ref": "/Point"},
+         "mapZoom": {"type": "integer"},
+         "onlyNested": {"type": "boolean"},
+         "allowMarkersOutDomains": {"type": "boolean"},
+         "maxDomains": {"type": "integer"},
+         "maxMarkers": {"type": "integer"},
+         "drawDomains": {"type": "boolean"},
+         "drawMarkers": {"type": "boolean"},
+         "maxSize": {"type": "string"},
+         "minUpload": {"type": "integer"},
+         "maxUpload": {"type": "integer"},
+         "allowedExtensions": {
+                "type": {
+                        "oneOf":[
+                                {"type": "string"},
+                                {"type": "array", "items": {"type": "string"}}
+                        ]
+                }
+         },
+         "maxUpload": {"type": "integer"}
     },
     "required": [
-"displayName",
-"dbName",
-       "value",
-"isValid",
-       "parameterCategory",
-"parameterType",
-       "dependencies",
-"computedResult",
-       "required",
-       "disabled"
+        "displayName",
+        "dbName",
+        "value",
+        "isValid",
+        "parameterCategory",
+        "parameterType",
+        "dependencies",
+        "computedResult",
+        "required",
+        "disabled"
     ]
 }
 ```
@@ -154,8 +154,8 @@ Position
     ]
 }
 ```
-ParameterValue
 
+ParameterValue
 ```json
 {
     "id":"/ParameterValue",
@@ -166,19 +166,18 @@ ParameterValue
         "value": {
         	"type": "object",
        		"oneOf": [
-		{"$ref": "/DomainsValue"},
-		{"$ref": "/FileUploadValue"},
-		{"$ref": "/IntegerOrSelectValue"},
-		{"$ref": "/FloatValue"},
+        		{"$ref": "/DomainsValue"},
+        		{"$ref": "/FileUploadValue"},
+	        	{"$ref": "/IntegerOrSelectValue"},
+		        {"$ref": "/FloatValue"},
 			{"$ref": "/TextOrDateTimeValue"}
-]
+                ]
         }
     },
     "required": [
         "dbName",
         "parameterType",
- "value"
- 
+         "value"
    ]
 }
 ```
@@ -192,19 +191,18 @@ DomainsValue
     "id":"/DomainsValue",
     "type":"object",
     "properties": {
-"domains": {
-"type": "array",
-"items": {
-	"$ref": "/DomainsRectanglesValue"
-}
- },
+        "domains": {
+                "type": "array",
+                "items": {
+                	"$ref": "/DomainsRectanglesValue"
+                }
+         },
        "markers": {
-"type": "array",
-"items": {
-	"$ref": "/DomainsMarkersValue"
-}
- }
-
+                "type": "array",
+                "items": {
+                	"$ref": "/DomainsMarkersValue"
+                }
+         }
      },
     "required": [
         "domains",
@@ -220,17 +218,15 @@ DomainsRectanglesValue
     "id":"/DomainsRectanglesValue",
     "type":"object",
     "properties": {
-"id": { "type": "integer" },
-       "northEast": {
-"type": "object",
-	"$ref": "/Point"
- },
- "southWest": {
-"type": "object",
-	"$ref": "/Point"
- }
-
-
+        "id": { "type": "integer" },
+        "northEast": {
+                "type": "object",
+        	"$ref": "/Point"
+         },
+         "southWest": {
+                "type": "object",
+        	"$ref": "/Point"
+         }
      },
     "required": [
         "id",
@@ -240,19 +236,20 @@ DomainsRectanglesValue
 }
 ```
 DomainsMarkersValue
+
 ```json
 {
     "id":"/DomainsMarkersValue",
     "type":"object",
     "properties": {
-"id": { "type": "integer" },
-"lat": { "type": "number" },
-"long": { "type": "number" }
+        "id": { "type": "integer" },
+        "lat": { "type": "number" },
+        "long": { "type": "number" }
      },
     "required": [
         "id",
         "lat",
-  	 "long"
+  	"long"
    ]
 }
 ```
@@ -263,12 +260,12 @@ Point
     "id":"/Point",
     "type":"object",
     "properties": {
-"lat": { "type": "number" },
-"long": { "type": "number" }
-     },
+        "lat": { "type": "number" },
+        "long": { "type": "number" }
+    },
     "required": [
         "lat",
-  	 "long"
+  	"long"
    ]
 }
 ```
