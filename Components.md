@@ -148,10 +148,6 @@ Its ```parameter``` attribute has some more properties, described below:
         drawMarkers: {type: "boolean"}
  }
 ```
-where the ```LatLong``` type is defined as follows:
-```javascript
-
-```
 The ```center``` property defines the Geographical point to which the map is centered in initialization;
 the ```mapZoom``` property defines the initial zoom for the map;
 the ```onlyNested``` boolean property indicates if the user is forced to draw only nested domains or not;
