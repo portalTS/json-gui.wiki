@@ -313,3 +313,62 @@ TextOrDateTimeValue
  }
 ```
 
+Json-gui single component Json Schema
+
+ComponentParameter
+```json
+{
+    "id":"/ComponentParameter",
+    "type":"object",
+    "properties": {
+        "displayName": {"type": "string"},
+        "dbName": {"type": "string"},
+        "isValid": {"type": "string"},
+        "value": {
+        	"type": "object",
+       		"oneOf": [
+	        	{"$ref": "/DomainsValue"},
+		        {"$ref": "/FileUploadValue"},
+        		{"$ref": "/IntegerOrSelectValue"},
+	        	{"$ref": "/FloatValue"},
+                        {"$ref": "/TextOrDateTimeValue"}
+                ]
+        },
+        "required": {"type": "boolean"},
+        "disabled": {"type": "boolean"},
+        "description": {"type": "string"},
+        "values": {"type": "array", "items": { "$ref": "/SelectValues"}},
+         "hasDate": {"type": "boolean"},
+         "hasTime": {"type": "boolean"},
+        "center": {"type": "object", "$ref": "/Point"},
+        "mapZoom": {"type": "integer"},
+        "onlyNested": {"type": "boolean"},
+        "allowMarkersOutDomains": {"type": "boolean"},
+        "maxDomains": {"type": "integer"},
+        "maxMarkers": {"type": "integer"},
+        "drawDomains": {"type": "boolean"},
+        "drawMarkers": {"type": "boolean"},
+        "maxSize": {"type": "string"},
+        "minUpload": {"type": "integer"},
+        "maxUpload": {"type": "integer"},
+        "allowedExtensions": {
+                "type": {
+                        "oneOf":[
+                                {"type": "string"},
+                                {"type": "array", "items": {"type": "string"}}
+                        ]
+                }
+        },
+        "maxUpload": {"type": "integer"}
+    },
+    "required": [
+        "displayName",
+        "dbName",
+        "value",
+        "isValid",
+        "required",
+        "disabled",
+        "description"
+    ]
+}
+```
