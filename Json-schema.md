@@ -1,6 +1,6 @@
 Json-gui object Json-schema
 
-Options
+Options [json-gui directive parameter]
 ```json
 {
     "id":"/Options",
@@ -17,7 +17,7 @@ Options
 
 
 
-Values
+Values [json-gui directive parameter]
 ```json
 {
     "id":"/Values",
@@ -28,7 +28,7 @@ Values
  }
 ```
 
-Data
+Data [json-gui directive parameter]
 ```json
 {
     "id":"/Data",
@@ -315,7 +315,7 @@ TextOrDateTimeValue
 
 Json-gui single component Json Schema
 
-ComponentParameter
+ComponentParameter [single component directives parameter]
 ```json
 {
     "id":"/ComponentParameter",
