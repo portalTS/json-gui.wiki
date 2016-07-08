@@ -77,13 +77,13 @@ Parameter
         "parameterType": {
                 "type": "string",
                 "oneOf": [
-		        {"format": "float"},
-        		{"format": "integer"},
-	        	{"format": "text"},
-		        {"format": "datetime"},
-        		{"format": "domains"},
-	        	{"format": "select"},
-		        {"format": "fileupload"}
+		                {"format": "float"},
+                		{"format": "integer"},
+	                	{"format": "text"},
+		                {"format": "datetime"},
+                		{"format": "domains"},
+	                	{"format": "select"},
+		                {"format": "fileupload"}
                 ]
          },
         "value": {
@@ -93,7 +93,7 @@ Parameter
         		{"$ref": "/FileUploadValue"},
 	        	{"$ref": "/IntegerOrSelectValue"},
 		        {"$ref": "/FloatValue"},
-			{"$ref": "/TextOrDateTimeValue"}
+		        	{"$ref": "/TextOrDateTimeValue"}
                 ]
         },
          "dependencies":  {"type": "array", "items": { "type": "string"}},
@@ -170,7 +170,7 @@ ParameterValue
         		{"$ref": "/FileUploadValue"},
 	        	{"$ref": "/IntegerOrSelectValue"},
 		        {"$ref": "/FloatValue"},
-			{"$ref": "/TextOrDateTimeValue"}
+			        {"$ref": "/TextOrDateTimeValue"}
                 ]
         }
     },
