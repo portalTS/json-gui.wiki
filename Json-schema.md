@@ -135,7 +135,8 @@ Parameter
         "dependencies",
         "computedResult",
         "required",
-        "disabled"
+        "disabled",
+        "description"
     ]
 }
 ```
