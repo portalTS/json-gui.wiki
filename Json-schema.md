@@ -89,12 +89,12 @@ Parameter
         "value": {
         	"type": "object",
        		"oneOf": [
-		        {"$ref": "/DomainsValue"},
-        		{"$ref": "/FileUploadValue"},
-	        	{"$ref": "/IntegerOrSelectValue"},
-		        {"$ref": "/FloatValue"},
-		        	{"$ref": "/TextOrDateTimeValue"}
-                ]
+                        {"$ref": "/DomainsValue"},
+                        {"$ref": "/FileUploadValue"},
+                        {"$ref": "/IntegerOrSelectValue"},
+                        {"$ref": "/FloatValue"},
+                        {"$ref": "/TextOrDateTimeValue"}
+]
         },
          "dependencies":  {"type": "array", "items": { "type": "string"}},
          "computedResult": {"type": "string"},
@@ -166,11 +166,11 @@ ParameterValue
         "value": {
         	"type": "object",
        		"oneOf": [
-        		{"$ref": "/DomainsValue"},
-        		{"$ref": "/FileUploadValue"},
-	        	{"$ref": "/IntegerOrSelectValue"},
-		        {"$ref": "/FloatValue"},
-			        {"$ref": "/TextOrDateTimeValue"}
+                        {"$ref": "/DomainsValue"},
+                        {"$ref": "/FileUploadValue"},
+                        {"$ref": "/IntegerOrSelectValue"},
+                        {"$ref": "/FloatValue"},
+                        {"$ref": "/TextOrDateTimeValue"}
                 ]
         }
     },
