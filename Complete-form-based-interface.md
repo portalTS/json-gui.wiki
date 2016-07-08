@@ -4,8 +4,8 @@ To add a complete form-base frame interface to your web application, you only ha
 <json-gui data="data" values="values" options="options"></json-gui>
 ```
 
-The tag needs an attribute named ```data```.
-The ```values``` attribute, on the contrary, is optional and contains the current values of the parameters composing the form interface; also the  ```options``` attribute is optional, and is structured as follows:
+The tag needs an attribute named ```data``` (Json-schema id: "/Data").
+The ```values``` (Json-schema id: "/Values") attribute, on the contrary, is optional and contains the current values of the parameters composing the form interface; also the  ```options``` (Json-schema id: "/Options") attribute is optional, and is structured as follows:
 ```javascript
 {
   viewOffset: {type: "number"} 
