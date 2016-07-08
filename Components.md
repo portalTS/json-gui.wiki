@@ -10,10 +10,11 @@ The following listing describes the basic structure for these two objects:
         displayName: {type:"string"},
         dbName: {type:"string"},
         isValid: {type: "string"},
-        disabled: {type:"boolean"}, 
-        required: {type:"boolean"}
+        disabled: {type: "boolean"}, 
+        required: {type: "boolean"},
+        description: {type: "string"}
  }
- dependencies: [ {type:"string"}, ... ]
+ dependencies: [ {type: "string"}, ... ]
 ```
 
 As for the ```parameter``` object, the ```displayName``` property is the named displayed in the interface, while ```dbName``` is the name used to address the parameter and must be unique (it is like an 'id'). 
@@ -23,6 +24,8 @@ The ```value``` property always contains the current value of the parameter and 
 The ```isValid``` property is a string containing a function definition and is used to validate the parameter value against the values of the dependencies defined in the ```dependencies``` array.
 
 Moreover, the ```disabled``` property establishes if the input field can be editable by the user or can only be read.
+
+The ```description``` property, instead, can contain a hint or a suggestion for the parameter, that will be properly shown by the interface.
  
 Finally, the ```required``` property is a boolean that defines whether the field is required: if it is true, it enforces the validation against an empty value. 
 
