@@ -1,11 +1,20 @@
 To add a complete form-base frame interface to your web application, you only have to add the ```json-gui``` tag to your HTML template
 
 ```html
-<json-gui data="data" values="values"></json-gui>
+<json-gui data="data" values="values" options="options"></json-gui>
 ```
 
 The tag needs an attribute named ```data```.
-The ```values``` attribute, on the contrary, is optional and contains the current values of the parameters composing the form interface.
+The ```values``` attribute, on the contrary, is optional and contains the current values of the parameters composing the form interface; also the  ```options``` attribute is optional, and is structured as follows:
+```javascript
+{
+  viewOffset: {type: "number"} 
+}
+
+```
+
+Where the ```viewOffset``` attribute, is useful in order to indicate a possible vertical offset of the view with respect the browser page (e.g. a fixed header: in this case, the value of the attribute should be equal to the header height).
+
 While the ```data``` object defines the structure of the interface (the name of the form and other metadata) and its parameters (with their default values),  ```values``` simply defines their current values, and is the object that should be modified when a configuration of the form is saved.
 
 When the ```json-gui``` module is load, the default value of each parameter is set, but, if a value for that parameter is present in the ```values``` array, the previously set default value is overridden with this new value.
