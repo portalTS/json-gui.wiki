@@ -313,6 +313,25 @@ TextOrDateTimeValue
  }
 ```
 
+SelectValues
+```json
+{
+    "id":"/SelectValues",
+    "type":"array",
+    "items": {
+    	"type": "object",
+    	"properties": {
+       		"name": {"type": "string"},
+        	"value": {"type": "integer"}
+    	},
+    	 "required": [
+        "name",
+        "value"
+        ]
+     }
+ }
+```
+
 Json-gui single component Json Schema
 
 ComponentParameter [single component directives parameter]
