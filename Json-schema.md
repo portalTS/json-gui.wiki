@@ -100,6 +100,7 @@ Parameter
          "computedResult": {"type": "string"},
          "required": {"type": "boolean"},
          "disabled": {"type": "boolean"},
+         "description": {"type": "string"},
          "values": {"type": "array", "items": { "$ref": "/SelectValues"}},
          "hasDate": {"type": "boolean"},
          "hasTime": {"type": "boolean"},
