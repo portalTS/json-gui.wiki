@@ -286,21 +286,6 @@ FileUploadValue
 ```
 
 
-FloatValue
-
-```json
-{
-    "id":"/FloatValue",
-    "type":"number"
-}
-```
-TextOrDateTimeValue
-```json
-{
-    "id":"/TextOrDateTimeValue",
-    "type":"string"
- }
-```
 
 SelectValues
 ```json
@@ -318,6 +303,7 @@ SelectValues
 };
 ```
 DomainsRequired
+```json
 {
   "id":"/DomainsRequired",
   "type":"object",
@@ -330,6 +316,7 @@ DomainsRequired
     "domains"
   ]
 };
+```
 
 Json-gui single component Json Schema
 
