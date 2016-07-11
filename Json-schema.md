@@ -42,10 +42,10 @@ Data [json-gui directive parameter]
     },
     "required": [
         "name",
-        "description",
-        "type",
-        "models",
-        "connections"
+        "dbName",
+        "parametersCategories",
+        "parameters",
+        "type"
     ]
 }
 ```
@@ -74,31 +74,26 @@ Parameter
         "dbName": {"type": "string"},
          "isValid": {"type": "string"},
         "parameterCategory": {"type": "integer"},
-        "parameterType": {
-                "type": "string",
-                "oneOf": [
-		                {"format": "float"},
-                		{"format": "integer"},
-	                	{"format": "text"},
-		                {"format": "datetime"},
-                		{"format": "domains"},
-	                	{"format": "select"},
-		                {"format": "fileupload"}
-                ]
-         },
+        "parameterType": {"type": "string"},
         "value": {
         	"type": "object",
-       		"oneOf": [
+       		"anyOf": [
                         {"$ref": "/DomainsValue"},
                         {"$ref": "/FileUploadValue"},
-                        {"$ref": "/IntegerOrSelectValue"},
-                        {"$ref": "/FloatValue"},
-                        {"$ref": "/TextOrDateTimeValue"}
+                        {"type": "integer"},
+                        {"type": "number"},
+                        {"type": "string"},
+                        {"type": "null"}
 ]
         },
          "dependencies":  {"type": "array", "items": { "type": "string"}},
          "computedResult": {"type": "string"},
-         "required": {"type": "boolean"},
+         "required": {
+                  "oneOf": [
+                          {"type": "boolean"},
+                          {"$ref": "/DomainsRequired"}
+                  ]
+         },
          "disabled": {"type": "boolean"},
          "description": {"type": "string"},
          "values": {"type": "array", "items": { "$ref": "/SelectValues"}},
@@ -134,7 +129,6 @@ Parameter
         "parameterType",
         "dependencies",
         "computedResult",
-        "required",
         "disabled",
         "description"
     ]
@@ -167,12 +161,13 @@ ParameterValue
         "parameterType": {"type": "number"},
         "value": {
         	"type": "object",
-       		"oneOf": [
+       		"anyOf": [
                         {"$ref": "/DomainsValue"},
                         {"$ref": "/FileUploadValue"},
-                        {"$ref": "/IntegerOrSelectValue"},
-                        {"$ref": "/FloatValue"},
-                        {"$ref": "/TextOrDateTimeValue"}
+                        {"type": "integer"},
+                        {"type": "number"},
+                        {"type": "string"},
+                        {"type": "null"}
                 ]
         }
     },
@@ -290,13 +285,7 @@ FileUploadValue
  }
 ```
 
-IntegerOrSelectValue
-```json
-{
-    "id":"/IntegerOrSelectValue",
-    "type":"integer"
- }
-```
+
 FloatValue
 
 ```json
@@ -316,21 +305,31 @@ TextOrDateTimeValue
 SelectValues
 ```json
 {
-    "id":"/SelectValues",
-    "type":"array",
-    "items": {
-    	"type": "object",
-    	"properties": {
-       		"name": {"type": "string"},
-        	"value": {"type": "integer"}
-    	},
-    	 "required": [
-        "name",
-        "value"
-        ]
-     }
- }
+  "id":"/SelectValues",
+  "type":"object",
+  "properties": {
+    "name": {"type": "string"},
+    "value": {"type": "integer"}
+  },
+  "required": [
+    "name",
+    "value"
+  ]
+};
 ```
+DomainsRequired
+{
+  "id":"/DomainsRequired",
+  "type":"object",
+  "properties": {
+    "markers": {"type": "boolean"},
+    "domains": {"type": "boolean"}
+  },
+  "required": [
+    "markers",
+    "domains"
+  ]
+};
 
 Json-gui single component Json Schema
 
@@ -348,12 +347,18 @@ ComponentParameter [single component directives parameter]
        		"oneOf": [
 	        	{"$ref": "/DomainsValue"},
 		        {"$ref": "/FileUploadValue"},
-        		{"$ref": "/IntegerOrSelectValue"},
-	        	{"$ref": "/FloatValue"},
-                        {"$ref": "/TextOrDateTimeValue"}
+        		{"type": "integer"},
+	        	{"type": "number"},
+                        {"type": "string"},
+                        {"type": "null"}
                 ]
         },
-        "required": {"type": "boolean"},
+         "required": {
+                  "oneOf": [
+                          {"type": "boolean"},
+                          {"$ref": "/DomainsRequired"}
+                  ]
+         },
         "disabled": {"type": "boolean"},
         "description": {"type": "string"},
         "values": {"type": "array", "items": { "$ref": "/SelectValues"}},
