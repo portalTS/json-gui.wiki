@@ -36,7 +36,7 @@ Data [json-gui directive parameter]
     "properties": {
         "name": {"type": "string"},
         "dbName": {"type": "string"},
-        "parametersCategory":  {"type": "array", "items": { "$ref": "/ParameterCategory"}},
+        "parametersCategories":  {"type": "array", "items": { "$ref": "/ParameterCategory"}},
         "parameters":  {"type": "array", "items": { "$ref": "/Parameter"}},
         "type": {"type": "string"}
     },
