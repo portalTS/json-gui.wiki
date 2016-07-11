@@ -331,7 +331,7 @@ ComponentParameter [single component directives parameter]
         "isValid": {"type": "string"},
         "value": {
         	"type": "object",
-       		"oneOf": [
+       		"anyOf": [
 	        	{"$ref": "/DomainsValue"},
 		        {"$ref": "/FileUploadValue"},
         		{"type": "integer"},
