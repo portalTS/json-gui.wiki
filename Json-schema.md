@@ -157,8 +157,8 @@ ParameterValue
     "id":"/ParameterValue",
     "type":"object",
     "properties": {
-        "dbName": {"type": "number"},
-        "parameterType": {"type": "number"},
+        "dbName": {"type": "string"},
+        "parameterType": {"type": "string"},
         "value": {
         	"type": "object",
        		"anyOf": [
