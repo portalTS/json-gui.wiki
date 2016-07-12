@@ -1,6 +1,7 @@
 Json-gui objects Json-schema
 
 Here is presented the Json-schema of all the json objects used by the library.
+
 Options [json-gui directive parameter]
 ```json
 {
