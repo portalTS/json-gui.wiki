@@ -94,7 +94,7 @@ Parameter
                           {"$ref": "/DomainsRequired"}
                   ]
          },
-         "disabled": {"type": "boolean"},
+         "editable": {"type": "boolean"},
          "description": {"type": "string"},
          "values": {"type": "array", "items": { "$ref": "/SelectValues"}},
          "hasDate": {"type": "boolean"},
@@ -129,7 +129,7 @@ Parameter
         "parameterType",
         "dependencies",
         "computedResult",
-        "disabled",
+        "editable",
         "description"
     ]
 }
@@ -346,7 +346,7 @@ ComponentParameter [single component directives parameter]
                           {"$ref": "/DomainsRequired"}
                   ]
          },
-        "disabled": {"type": "boolean"},
+        "editable": {"type": "boolean"},
         "description": {"type": "string"},
         "values": {"type": "array", "items": { "$ref": "/SelectValues"}},
          "hasDate": {"type": "boolean"},
@@ -378,7 +378,7 @@ ComponentParameter [single component directives parameter]
         "value",
         "isValid",
         "required",
-        "disabled",
+        "editable",
         "description"
     ]
 }
