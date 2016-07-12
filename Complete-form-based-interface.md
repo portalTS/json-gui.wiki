@@ -80,7 +80,7 @@ In fact, the parameter object expected by the ```json-gui``` component, is sligh
         computedResult: {type: "string"},
         dependencies: [{type:"string"}, ...],
         required: {type: "boolean"},
-        disabled: {type: "boolean"},
+        editable: {type: "boolean"},
         description: {type: "string"}
  }
 ```
