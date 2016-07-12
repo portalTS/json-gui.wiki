@@ -2,7 +2,7 @@ Json-gui objects Json-schema
 
 Here is presented the Json-schema of all the json objects used by the library.
 
-Options [json-gui directive parameter]
+Options [json-gui directive attribute]
 ```json
 {
     "id":"/Options",
@@ -19,7 +19,7 @@ Options [json-gui directive parameter]
 
 
 
-Values [json-gui directive parameter]
+Values [json-gui directive attribute]
 ```json
 {
     "id":"/Values",
@@ -30,7 +30,7 @@ Values [json-gui directive parameter]
  }
 ```
 
-Data [json-gui directive parameter]
+Data [json-gui directive attribute]
 ```json
 {
     "id":"/Data",
