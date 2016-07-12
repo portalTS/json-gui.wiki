@@ -24,17 +24,19 @@ The following listing contains the json file content:
         "displayName":"Grid Spacing",
         "dbName": "grid_spacing",
         "required": true,
-        "disabled": true,
+        "description": "The dimension of the grid in the domains",
+        "editable": false,
         "dependencies":["parental_grid_ratio"],
         "computedResult":"return parameter.value*3;",
         "parameterCategory":3,
         "isValid" : "if(parameter.value<dependencies['parental_grid_ratio'].value){isValid.valid= false; isValid.message=parameter.displayName+' must be greater than '+dependencies['parental_grid_ratio'].displayName;}"
     },
     { "parameterType":"datetime",
-      "value":"Mon Oct 26 2015 00:00:00 GMT+0100 (CET)",
+      "value":null,
       "required": true,
-      "disabled": true,
+      "editable": false,
       "displayName":"Start time",
+      "description": "Start date for the experiment",
       "dbName": "start_time",
       "dependencies":["end_time"],
       "parameterCategory":2,
@@ -49,8 +51,9 @@ The following listing contains the json file content:
         "displayName":"End time",
         "dbName": "end_time",
         "dependencies":["start_time"],
+        "description": "End date for the experiment",
         "required": false,
-        "disabled": true,
+        "editable": false,
         "parameterCategory":2,
         "hasDate": true,
         "hasTime":true,
@@ -61,8 +64,9 @@ The following listing contains the json file content:
         "parameterType":"integer",
         "value":18,
         "required": true,
-        "disabled": true,
+        "editable": false,
         "displayName":"Parental Grid Ratio",
+        "description": "Insert a description for your configuration",
         "dbName": "parental_grid_ratio",
         "parameterCategory":4,
         "dependencies":["grid_spacing"],
@@ -73,7 +77,8 @@ The following listing contains the json file content:
         "parameterType":"select",
         "value":1,
         "displayName":"Physics",
-        "disabled": true,
+        "description": "Insert a description for your configuration",
+        "editable": false,
         "dbName": "physics",
         "parameterCategory":4,
         "values": [{"name":"Option 1", "value":0}, {"name":"Option 2", "value":1}],
@@ -83,6 +88,7 @@ The following listing contains the json file content:
     },
     {
         "parameterType":"domains",
+        "description": "The geographical place in which run your experiment",
         "center": {"lat":44.496,"long":8.9209},
         "mapZoom":8,
         "parameterCategory":1,
@@ -111,8 +117,7 @@ The following listing contains the json file content:
         "displayName": "Domains",
         "dbName": "wrfdomains",
         "dependencies": [],
-        "required": true,
-        "disabled": false,
+        "editable": false,
         "parameterCategory": 1,
         "onlyNested": true,
         "allowMarkersOutDomains": false,
@@ -150,9 +155,10 @@ The following listing contains the json file content:
             } ,
             "displayName": "Domains",
             "dbName": "otherdomains",
+            "description": "The geographical place in which run your experiment 2",
             "dependencies": [],
             "required": {"markers":true, "domains":false},
-            "disabled": false,
+            "editable": false,
             "parameterCategory": 1,
             "onlyNested": false,
             "allowMarkersOutDomains": false,
@@ -170,8 +176,9 @@ The following listing contains the json file content:
         "parameterCategory":6,
         "dbName": "description",
         "dependencies":[],
-        "disabled": true,
+        "editable": false,
         "required": true,
+        "description": "Insert a description for your configuration",
         "computedResult":"return parameter.value;",
         "isValid":""
     },
@@ -186,7 +193,8 @@ The following listing contains the json file content:
         "displayName":"Upload namelist",
         "dbName": "upload",
         "parameterCategory":5,
-        "disabled": false,
+        "editable": false,
+        "description": "this is the key setup to define a two-way nested (or one-way nested) run. When feedback is on, the values of the coarse domain are overwritten by the values of the variables (average of cell values for mass points, and average of the cell-face values for horizontal momentum points) in the nest at the coincident points. For masked fields, only the single point value at the collocating points is fed back. If the parent_grid_ratio is even, an arbitrary choice of  the southwest corner point value is used for feedback. This is the reason it is better to use an odd parent_grid_ratio with this option. When feedback is off , it is equivalent to a one-way nested run, since nest results are not reflected in the parent domain.",
         "dependencies":[],
         "computedResult":"return parameter.value;",
         "isValid":"",
@@ -197,7 +205,10 @@ The following listing contains the json file content:
      }
 
     ]
+
+
 }
+
 ```
 
 As you can see, for instance, in the two ```datetime``` parameters, named *start_time* and *end_time*, is simply defined a validation to ensure that the *end_time* value is greater than the *start_time* value. Through the whole file, several static and dynamic validation checks are defined, showing how easy it is.
