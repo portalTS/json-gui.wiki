@@ -16,4 +16,6 @@ As described in the README file, the developer has two options:
 - developing standalone input components.
 
 A basic usage for using standalone input components is given [here](https://github.com/portalTS/json-gui/wiki/Components);
-while a basic usage for building a complete form-based interface is given [here](https://github.com/portalTS/json-gui/wiki/Complete-form-based-interface).
+while a basic usage for building a complete form-based interface is given [here](https://github.com/portalTS/json-gui/wiki/Complete-form-based-interface), while the possibility to custom fields and css is detailed [here](https://github.com/portalTS/json-gui/wiki/Custom-fields-and-css).
+
+To build a JSON object, [Json-GUI-Builder](https://github.com/portalTS/Json-gui-builder) can be used. 
