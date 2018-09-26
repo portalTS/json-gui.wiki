@@ -11,4 +11,8 @@ A user can add his/her own customized fields by adding the directory **fieldtype
 * **fieldtype.html** defining the form, 
 * **fieldtype.js** defining the schema and the logic of the object – i.e. validation rules.
 
-  To have a guide, user can refer to the files present in json-gui/js/directive/ float if interested in simple data type, and files present in json-gui/js/directives/fileupload for more complex data types. 
+  In this way a component **fieldtype** is defined.   To have a reference guide, user can refer to the files present in json-gui/js/directive/ float if interested in simple data type, and files present in json-gui/js/directives/fileupload for more complex data types. 
+
+It is then necessary to modify the file  ** json-gui.ht m l*l  in **json-gui/js/directives/json-gui** by adding an object json-input corresponding to the fieldtype just built as specified the path of the directory, i.e. **json-gui/js/directives/ fieldtype**  
+
+To customize the css of the render, a user can access the directory **json-gui/css/directives/** and modify the **parameters.css** file 
