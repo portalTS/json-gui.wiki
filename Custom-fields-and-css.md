@@ -4,7 +4,7 @@ Users can customize the Web Form rendered by Json-GUI mainly in two ways:
 1. the definition of further parameters ingested by the form - beyond the already available ones;
 2. the definition of custom css of the web form page.
 
-The possibility to extend the set of Json-GUI parameters enables the user to render and collect information about data types addressing his/her requirements: from specific parameters of a community; for scientific community examples can be provided by scientific notation, astronomical coordinates, etc, in more general context parameters often dealing with Web Forms, as URL and email addresses, can be useful. Users have to define also the logic connected to the new parameters, for example to implement validation rules of URL and email addresses users can exploit available javascript functions - that Json-GUI smoothly ingests.
+The possibility to extend the set of Json-GUI parameters enables the user to render and collect information about data types addressing his/her requirements: from specific parameters of a community, scientific community examples can be provided by scientific notation, astronomical coordinates etc, to a more general context parameters dealing with Web Forms, as URL and email addresses. Users have to define also the logic connected to the new parameters, for example to implement validation rules of URL and email addresses users can exploit available javascript functions - that Json-GUI smoothly ingests.
 
 A user can add his/her own customized fields by adding the directory **fieldtype** in **json-gui/js/directives/** containing the definition of the field and related logic, i.e. 
 * **fieldtype.css** defining the css, 
